@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <!-- Sample image: smart irrigation dashboard mockup -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7f1fb"/><stop offset="100%" stop-color="#e8f7ee"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e8e4e"/><stop offset="100%" stop-color="#35b06b"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1367b7"/><stop offset="100%" stop-color="#38a0e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" rx="18" fill="url(#sky)"/>
+  <rect x="28" y="28" width="744" height="60" rx="12" fill="#ffffff"/>
+  <circle cx="62" cy="58" r="14" fill="url(#g)"/>
+  <rect x="90" y="48" width="180" height="10" rx="5" fill="#cfe3d7"/>
+  <rect x="90" y="66" width="110" height="8" rx="4" fill="#e3eae6"/>
+  <g>
+    <rect x="28" y="106" width="234" height="110" rx="14" fill="#ffffff"/>
+    <rect x="283" y="106" width="234" height="110" rx="14" fill="#ffffff"/>
+    <rect x="538" y="106" width="234" height="110" rx="14" fill="#ffffff"/>
+    <rect x="48" y="128" width="90" height="9" rx="4" fill="#e3eae6"/>
+    <rect x="48" y="152" width="130" height="20" rx="6" fill="url(#g)"/>
+    <rect x="303" y="128" width="90" height="9" rx="4" fill="#e3eae6"/>
+    <rect x="303" y="152" width="150" height="20" rx="6" fill="url(#b)"/>
+    <rect x="558" y="128" width="90" height="9" rx="4" fill="#e3eae6"/>
+    <rect x="558" y="152" width="110" height="20" rx="6" fill="#0e8a85"/>
+  </g>
+  <rect x="28" y="238" width="470" height="254" rx="16" fill="#ffffff"/>
+  <polyline points="60,430 130,380 200,400 270,320 340,344 410,272 465,300" fill="none" stroke="url(#b)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="60,460 130,430 200,442 270,392 340,410 410,352 465,372" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="518" y="238" width="254" height="254" rx="16" fill="#ffffff"/>
+  <circle cx="645" cy="352" r="76" fill="none" stroke="#e3eae6" stroke-width="24"/>
+  <path d="M645 276 a76 76 0 0 1 66 114" fill="none" stroke="url(#g)" stroke-width="24" stroke-linecap="round"/>
+  <path d="M711 390 a76 76 0 0 1 -110 25" fill="none" stroke="url(#b)" stroke-width="24" stroke-linecap="round"/>
+</svg>
