@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | AI-Based Smart Irrigation Recommendation System</title>
+  <meta name="description" content="Irrigation analytics dashboard with water usage, crop-wise predictions and model accuracy charts." />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<div class="app-shell" id="dashboardPage">
+
+  <!-- ============================ SIDEBAR ============================ -->
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar-brand" href="index.html">
+      <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+      <span>SmartIrrigate AI</span>
+    </a>
+    <div class="sidebar-label">Main</div>
+    <a class="sidebar-link active" href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+    <a class="sidebar-link" href="prediction.html"><i class="fa-solid fa-seedling"></i> New Prediction</a>
+    <a class="sidebar-link" href="result.html"><i class="fa-solid fa-clipboard-check"></i> Prediction Result</a>
+    <a class="sidebar-link" href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+    <div class="sidebar-label">Management</div>
+    <a class="sidebar-link" href="admin.html"><i class="fa-solid fa-user-shield"></i> Admin Panel</a>
+    <a class="sidebar-link" href="contact.html"><i class="fa-regular fa-envelope"></i> Contact</a>
+    <div class="sidebar-label">Account</div>
+    <a class="sidebar-link" href="index.html"><i class="fa-solid fa-house"></i> Website Home</a>
+    <a class="sidebar-link" href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- =========================== MAIN AREA =========================== -->
+  <div class="app-content">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <button class="btn btn-agri-outline btn-sm sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div>
+        <h5>Irrigation Dashboard</h5>
+        <div class="subtitle">Overview of your predictions and water savings</div>
+      </div>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <a href="prediction.html" class="btn btn-agri btn-sm d-none d-sm-inline-flex">
+          <i class="fa-solid fa-plus me-2"></i>New Prediction
+        </a>
+        <div class="avatar">U</div>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div id="dashboardAlert"></div>
+
+      <!-- ---------------------- SUMMARY CARDS ---------------------- -->
+      <div class="row g-3 g-lg-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="stat-icon"><i class="fa-solid fa-chart-simple"></i></div>
+              <span class="stat-trend up"><i class="fa-solid fa-arrow-trend-up me-1"></i>live</span>
+            </div>
+            <!-- Value filled by GET /api/dashboard/stats -->
+            <div class="stat-value" id="statTotalPredictions"></div>
+            <div class="stat-label">Total Predictions</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card blue">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="stat-icon blue"><i class="fa-solid fa-droplet"></i></div>
+              <span class="stat-trend up"><i class="fa-solid fa-arrow-trend-up me-1"></i>saved</span>
+            </div>
+            <div class="stat-value" id="statWaterSaved"></div>
+            <div class="stat-label">Water Saved (Litres)</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card teal">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="stat-icon teal"><i class="fa-solid fa-wheat-awn"></i></div>
+              <span class="stat-trend"><i class="fa-solid fa-leaf me-1"></i>active</span>
+            </div>
+            <div class="stat-value" id="statCropsMonitored"></div>
+            <div class="stat-label">Crops Monitored</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card amber">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="stat-icon amber"><i class="fa-solid fa-lightbulb"></i></div>
+              <span class="stat-trend"><i class="fa-regular fa-calendar me-1"></i>today</span>
+            </div>
+            <div class="stat-value fs-5" id="statTodayRecommendation"></div>
+            <div class="stat-label">Today's Recommendation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -------------------------- CHARTS ------------------------- -->
+      <div class="row g-3 g-lg-4 mt-1">
+        <div class="col-xl-8">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h6>Monthly Water Usage</h6><span class="hint">Water consumed vs water saved</span></div>
+              <span class="badge-soft badge-blue">Litres</span>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box"><canvas id="chartWaterUsage"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h6>Crop-wise Predictions</h6><span class="hint">Distribution by crop</span></div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box"><canvas id="chartCropPredictions"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-6">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h6>Weekly Irrigation</h6><span class="hint">Irrigation events per day</span></div>
+              <span class="badge-soft badge-green">This week</span>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box sm"><canvas id="chartWeeklyIrrigation"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-6">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h6>Prediction Accuracy</h6><span class="hint">Model accuracy trend</span></div>
+              <span class="badge-soft badge-amber">Percent</span>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box sm"><canvas id="chartAccuracy"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

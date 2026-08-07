@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Prediction | AI-Based Smart Irrigation Recommendation System</title>
+  <meta name="description" content="Enter crop and field parameters to get an AI-based irrigation water recommendation." />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar-brand" href="index.html">
+      <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+      <span>SmartIrrigate AI</span>
+    </a>
+    <div class="sidebar-label">Main</div>
+    <a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+    <a class="sidebar-link active" href="prediction.html"><i class="fa-solid fa-seedling"></i> New Prediction</a>
+    <a class="sidebar-link" href="result.html"><i class="fa-solid fa-clipboard-check"></i> Prediction Result</a>
+    <a class="sidebar-link" href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+    <div class="sidebar-label">Management</div>
+    <a class="sidebar-link" href="admin.html"><i class="fa-solid fa-user-shield"></i> Admin Panel</a>
+    <a class="sidebar-link" href="contact.html"><i class="fa-regular fa-envelope"></i> Contact</a>
+    <div class="sidebar-label">Account</div>
+    <a class="sidebar-link" href="index.html"><i class="fa-solid fa-house"></i> Website Home</a>
+    <a class="sidebar-link" href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-content">
+
+    <div class="topbar">
+      <button class="btn btn-agri-outline btn-sm sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div>
+        <h5>Irrigation Prediction</h5>
+        <div class="subtitle">Provide field parameters to run the AI model</div>
+      </div>
+      <div class="ms-auto"><div class="avatar">U</div></div>
+    </div>
+
+    <div class="page-body">
+      <div class="row g-4">
+
+        <!-- ---------------------- PREDICTION FORM ---------------------- -->
+        <div class="col-xl-8">
+          <div class="predict-card">
+            <div class="head">
+              <h4><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Crop Water Requirement</h4>
+              <p>All fields are sent as JSON to the Flask endpoint <code>/api/predict</code>.</p>
+            </div>
+            <div class="p-4 p-lg-4">
+              <div id="predictAlert"></div>
+
+              <form id="predictionForm" class="needs-validation" novalidate>
+                <div class="row g-4">
+
+                  <!-- Crop Name -->
+                  <div class="col-md-6">
+                    <label for="cropName" class="form-label">Crop Name</label>
+                    <select class="form-select" id="cropName" name="crop_name" required>
+                      <option value="" selected disabled>Select a crop</option>
+                      <option value="Wheat">Wheat</option>
+                      <option value="Rice">Rice</option>
+                      <option value="Maize">Maize</option>
+                      <option value="Cotton">Cotton</option>
+                      <option value="Sugarcane">Sugarcane</option>
+                      <option value="Groundnut">Groundnut</option>
+                      <option value="Soybean">Soybean</option>
+                      <option value="Tomato">Tomato</option>
+                      <option value="Potato">Potato</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a crop.</div>
+                    <div class="field-note">Crop type strongly affects water demand.</div>
+                  </div>
+
+                  <!-- Soil Type -->
+                  <div class="col-md-6">
+                    <label for="soilType" class="form-label">Soil Type</label>
+                    <select class="form-select" id="soilType" name="soil_type" required>
+                      <option value="" selected disabled>Select soil type</option>
+                      <option value="Sandy">Sandy</option>
+                      <option value="Loamy">Loamy</option>
+                      <option value="Clay">Clay</option>
+                      <option value="Silty">Silty</option>
+                      <option value="Black">Black Soil</option>
+                      <option value="Red">Red Soil</option>
+                      <option value="Alluvial">Alluvial</option>
+                    </select>
+                    <div class="invalid-feedback">Please select the soil type.</div>
+                    <div class="field-note">Determines water retention capacity.</div>
+                  </div>
+
+                  <!-- Soil Moisture -->
+                  <div class="col-md-6">
+                    <label for="soilMoisture" class="form-label d-flex justify-content-between">
+                      <span>Soil Moisture (%)</span>
+                      <span class="range-value" id="soilMoistureValue">0</span>
+                    </label>
+                    <input type="range" class="form-range" id="soilMoisture" name="soil_moisture"
+                           min="0" max="100" step="1" value="0" />
+                    <div class="field-note">Sensor reading between 0% and 100%.</div>
+                  </div>
+
+                  <!-- Temperature -->
+                  <div class="col-md-6">
+                    <label for="temperature" class="form-label">Temperature (&deg;C)</label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="fa-solid fa-temperature-half"></i></span>
+                      <input type="number" class="form-control" id="temperature" name="temperature"
+                             step="0.1" min="-10" max="60" placeholder="e.g. 32.5" required />
+                      <div class="invalid-feedback">Enter a temperature between -10 and 60 &deg;C.</div>
+                    </div>
+                    <div class="field-note">Ambient air temperature at the field.</div>
+                  </div>
+
+                  <!-- Humidity -->
+                  <div class="col-md-6">
+                    <label for="humidity" class="form-label">Humidity (%)</label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="fa-solid fa-water"></i></span>
+                      <input type="number" class="form-control" id="humidity" name="humidity"
+                             step="0.1" min="0" max="100" placeholder="e.g. 68" required />
+                      <div class="invalid-feedback">Enter humidity between 0 and 100%.</div>
+                    </div>
+                    <div class="field-note">Relative humidity of the surrounding air.</div>
+                  </div>
+
+                  <!-- Rainfall -->
+                  <div class="col-md-6">
+                    <label for="rainfall" class="form-label">Rainfall (mm)</label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="fa-solid fa-cloud-showers-heavy"></i></span>
+                      <input type="number" class="form-control" id="rainfall" name="rainfall"
+                             step="0.1" min="0" max="1000" placeholder="e.g. 12.4" required />
+                      <div class="invalid-feedback">Enter the recorded rainfall in mm.</div>
+                    </div>
+                    <div class="field-note">Rainfall recorded in the last 24 hours.</div>
+                  </div>
+
+                  <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                    <button type="submit" class="btn btn-agri px-4">
+                      <i class="fa-solid fa-bolt me-2"></i>Predict
+                    </button>
+                    <button type="reset" class="btn btn-agri-outline px-4">
+                      <i class="fa-solid fa-rotate-left me-2"></i>Reset
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- --------------------------- GUIDE --------------------------- -->
+        <div class="col-xl-4">
+          <div class="panel mb-4">
+            <div class="panel-head"><h6>Input Guide</h6></div>
+            <div class="panel-body">
+              <div class="benefit-item"><i class="fa-solid fa-seedling"></i><div><strong>Crop Name</strong><div class="text-muted-soft small">Choose the crop currently growing in the field.</div></div></div>
+              <div class="benefit-item"><i class="fa-solid fa-gauge"></i><div><strong>Soil Moisture</strong><div class="text-muted-soft small">Take the reading from your moisture sensor.</div></div></div>
+              <div class="benefit-item"><i class="fa-solid fa-cloud-sun"></i><div><strong>Weather Data</strong><div class="text-muted-soft small">Temperature, humidity and rainfall of the day.</div></div></div>
+              <div class="benefit-item"><i class="fa-solid fa-layer-group"></i><div><strong>Soil Type</strong><div class="text-muted-soft small">Sandy soil drains fast, clay retains water longer.</div></div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h6>Model Endpoint</h6></div>
+            <div class="panel-body">
+              <p class="small text-muted-soft mb-2">The form submits this JSON body:</p>
+<pre class="small bg-light p-3 rounded-3 mb-0"><code>POST /api/predict
+{
+  "crop_name": "",
+  "soil_moisture": 0,
+  "temperature": 0,
+  "humidity": 0,
+  "rainfall": 0,
+  "soil_type": ""
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
