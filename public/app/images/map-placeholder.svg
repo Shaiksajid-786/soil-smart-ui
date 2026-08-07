@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <!-- Sample map placeholder (replace with a real Google Maps embed later) -->
+  <rect width="900" height="500" fill="#e7f1fb"/>
+  <g stroke="#cfe0f2" stroke-width="2">
+    <path d="M0 90 H900 M0 190 H900 M0 290 H900 M0 390 H900"/>
+    <path d="M120 0 V500 M300 0 V500 M480 0 V500 M660 0 V500 M840 0 V500"/>
+  </g>
+  <path d="M0 250 C 180 200 300 320 480 270 C 660 220 780 330 900 290" stroke="#9ecfa8" stroke-width="26" fill="none" opacity="0.6"/>
+  <path d="M120 0 C 160 140 90 260 200 380 C 260 450 300 470 340 500" stroke="#ffffff" stroke-width="16" fill="none"/>
+  <rect x="360" y="150" width="180" height="120" rx="10" fill="#d8ead9"/>
+  <rect x="600" y="330" width="150" height="100" rx="10" fill="#d8ead9"/>
+  <g transform="translate(450,250)">
+    <path d="M0 -46 C 24 -46 42 -28 42 -6 C 42 22 0 58 0 58 C 0 58 -42 22 -42 -6 C -42 -28 -24 -46 0 -46 Z" fill="#1e8e4e"/>
+    <circle cx="0" cy="-6" r="15" fill="#ffffff"/>
+  </g>
+</svg>

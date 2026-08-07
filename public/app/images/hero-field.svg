@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+  <!-- Sample decorative field illustration used as hero background overlay -->
+  <defs>
+    <linearGradient id="f1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 420 C 200 380 320 460 520 430 C 720 400 860 470 1080 440 C 1240 418 1340 450 1440 430 L1440 600 L0 600 Z" fill="url(#f1)"/>
+  <path d="M0 490 C 240 460 400 530 640 500 C 900 468 1080 540 1440 500 L1440 600 L0 600 Z" fill="#ffffff" opacity="0.22"/>
+  <g stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" fill="none">
+    <path d="M120 600 L120 520 M120 545 L95 520 M120 545 L145 520"/>
+    <path d="M340 600 L340 530 M340 552 L315 528 M340 552 L365 528"/>
+    <path d="M620 600 L620 515 M620 540 L595 515 M620 540 L645 515"/>
+    <path d="M900 600 L900 535 M900 556 L875 532 M900 556 L925 532"/>
+    <path d="M1180 600 L1180 522 M1180 546 L1155 522 M1180 546 L1205 522"/>
+  </g>
+</svg>
