@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | AI-Based Smart Irrigation Recommendation System</title>
+  <meta name="description" content="Contact the project team behind the AI-based smart irrigation recommendation system." />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<!-- ============================= NAVBAR ============================= -->
+<nav class="navbar navbar-expand-lg navbar-agri sticky-top">
+  <div class="container">
+    <a class="navbar-brand-agri" href="index.html">
+      <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+      <span>SmartIrrigate AI<span class="brand-sub">Final Year Project</span></span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="prediction.html">Prediction</a></li>
+        <li class="nav-item"><a class="nav-link" href="history.html">History</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-agri btn-sm px-3" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- =========================== PAGE HEADER ========================== -->
+<header class="page-head">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Contact</li>
+      </ol>
+    </nav>
+    <h1>Contact Us</h1>
+    <p>Questions about the project, dataset or model? Send us a message.</p>
+  </div>
+</header>
+
+<!-- ============================= CONTENT ============================ -->
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Contact form -->
+      <div class="col-lg-7">
+        <div class="card-agri reveal">
+          <div class="card-body p-4">
+            <h5 class="mb-1">Send a message</h5>
+            <p class="text-muted-soft small mb-4">We usually respond within one working day.</p>
+
+            <div id="contactAlert"></div>
+
+            <!-- POST -> /api/contact (Flask) -->
+            <form id="contactForm" class="needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="cName" class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="cName" placeholder="Your name" required minlength="3" />
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="cEmail" class="form-label">Email Address</label>
+                  <input type="email" class="form-control" id="cEmail" placeholder="you@example.com" required />
+                  <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="col-12">
+                  <label for="cSubject" class="form-label">Subject</label>
+                  <input type="text" class="form-control" id="cSubject" placeholder="How can we help?" required />
+                  <div class="invalid-feedback">Please enter a subject.</div>
+                </div>
+                <div class="col-12">
+                  <label for="cMessage" class="form-label">Message</label>
+                  <textarea class="form-control" id="cMessage" rows="5" placeholder="Write your message..." required minlength="10"></textarea>
+                  <div class="invalid-feedback">Message must be at least 10 characters.</div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-agri px-4">
+                    <i class="fa-solid fa-paper-plane me-2"></i>Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact details -->
+      <div class="col-lg-5">
+        <div class="card-agri reveal mb-4">
+          <div class="card-body p-4">
+            <h5 class="mb-3">Project contact</h5>
+            <div class="contact-info-item">
+              <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div><strong>Address</strong><div class="text-muted-soft small">Department of Engineering,<br />University Campus, India</div></div>
+            </div>
+            <div class="contact-info-item">
+              <div class="icon"><i class="fa-regular fa-envelope"></i></div>
+              <div><strong>Email</strong><div class="text-muted-soft small">support@smartirrigate.ai</div></div>
+            </div>
+            <div class="contact-info-item">
+              <div class="icon"><i class="fa-solid fa-phone"></i></div>
+              <div><strong>Phone</strong><div class="text-muted-soft small">+91 98765 43210</div></div>
+            </div>
+            <div class="contact-info-item">
+              <div class="icon"><i class="fa-regular fa-clock"></i></div>
+              <div><strong>Working Hours</strong><div class="text-muted-soft small">Mon &ndash; Sat, 9:00 AM to 6:00 PM</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Map placeholder: replace with a real <iframe> embed later -->
+        <div class="map-placeholder reveal">
+          <div class="bg-white bg-opacity-75 rounded-3 px-4 py-3">
+            <i class="fa-solid fa-map-location-dot fa-lg mb-2"></i>
+            <div class="fw-semibold">Google Map Placeholder</div>
+            <small class="text-muted-soft">Embed your Google Maps iframe here.</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="footer-agri">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <a class="navbar-brand-agri text-white mb-3" href="index.html">
+          <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+          <span class="text-white">SmartIrrigate AI</span>
+        </a>
+        <p class="small">An AI-based smart irrigation recommendation system built as a final year engineering project.</p>
+        <div class="footer-social mt-3">
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6>Pages</h6>
+        <div class="d-flex flex-column">
+          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="prediction.html">Prediction</a>
+          <a href="history.html">History</a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-4">
+        <h6>Account</h6>
+        <div class="d-flex flex-column">
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+          <a href="admin.html">Admin Panel</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>&copy; <span data-year></span> SmartIrrigate AI. All rights reserved.</span>
+      <span>Frontend: HTML5 &middot; Bootstrap 5 &middot; Chart.js &middot; Flask-ready</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

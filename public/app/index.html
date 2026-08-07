@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Based Smart Irrigation Recommendation System</title>
+  <meta name="description" content="AI-powered smart irrigation recommendation system that predicts crop water requirements using soil moisture, weather and soil type data." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Project styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
+</head>
+<body>
+
+  <!-- ============================= NAVBAR ============================= -->
+  <nav class="navbar navbar-expand-lg navbar-agri sticky-top">
+    <div class="container">
+      <a class="navbar-brand-agri" href="index.html">
+        <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+        <span>
+          SmartIrrigate AI
+          <span class="brand-sub">Final Year Project</span>
+        </span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#benefits">Benefits</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-agri-outline btn-sm px-3" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="btn btn-agri btn-sm px-3" href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================== HERO ============================== -->
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="hero-badge"><i class="fa-solid fa-microchip"></i> Machine Learning &middot; Agriculture &middot; IoT</span>
+          <h1>AI-Based Smart Irrigation Recommendation System</h1>
+          <p class="lead mt-3">
+            Predict exactly how much water your crop needs. Our machine learning model analyses
+            soil moisture, temperature, humidity, rainfall and soil type to deliver precise,
+            real-time irrigation recommendations.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="prediction.html" class="btn btn-agri btn-lg"><i class="fa-solid fa-seedling me-2"></i>Get Recommendation</a>
+            <a href="dashboard.html" class="btn btn-ghost-light btn-lg"><i class="fa-solid fa-chart-line me-2"></i>View Dashboard</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><h3>30%+</h3><span>Water Saved</span></div>
+            <div class="hero-stat"><h3>6</h3><span>Input Parameters</span></div>
+            <div class="hero-stat"><h3>Real-Time</h3><span>Predictions</span></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-visual floaty">
+            <!-- Sample image only -->
+            <img src="images/dashboard-mockup.svg" alt="Smart irrigation analytics dashboard preview" />
+            <div class="row g-2 mt-3">
+              <div class="col-6"><div class="hero-chip"><i class="fa-solid fa-temperature-half"></i> Weather Aware</div></div>
+              <div class="col-6"><div class="hero-chip"><i class="fa-solid fa-layer-group"></i> Soil Profiling</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================== ABOUT ============================= -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <span class="eyebrow">About the Project</span>
+          <h2 class="section-title">Precision irrigation powered by machine learning</h2>
+          <p class="text-muted-soft">
+            Traditional irrigation depends on fixed schedules and manual judgement, which leads to
+            over-watering, nutrient loss and reduced yield. This final year engineering project builds
+            an intelligent decision-support system that studies environmental and soil parameters and
+            recommends the correct quantity and timing of irrigation for each crop.
+          </p>
+          <p class="text-muted-soft">
+            The frontend is a responsive Bootstrap 5 web application. It communicates with a Python
+            Flask REST API that hosts the trained machine learning model, so predictions, history and
+            analytics are always served from the backend.
+          </p>
+          <div class="row g-3 mt-2">
+            <div class="col-sm-6">
+              <div class="card-agri"><div class="card-body py-3">
+                <h6 class="mb-1"><i class="fa-solid fa-database text-success me-2"></i>Dataset Driven</h6>
+                <small class="text-muted-soft">Trained on agronomic and climatic records.</small>
+              </div></div>
+            </div>
+            <div class="col-sm-6">
+              <div class="card-agri"><div class="card-body py-3">
+                <h6 class="mb-1"><i class="fa-brands fa-python text-primary me-2"></i>Flask REST API</h6>
+                <small class="text-muted-soft">Clean separation of frontend and model.</small>
+              </div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="card-agri">
+            <div class="card-body p-4">
+              <h5 class="mb-3">How the system works</h5>
+              <div class="benefit-item"><i class="fa-solid fa-1"></i><div><strong>Collect parameters</strong><div class="text-muted-soft small">Crop, soil moisture, temperature, humidity, rainfall and soil type.</div></div></div>
+              <div class="benefit-item"><i class="fa-solid fa-2"></i><div><strong>Send to Flask API</strong><div class="text-muted-soft small">The form posts JSON to the <code>/api/predict</code> endpoint.</div></div></div>
+              <div class="benefit-item"><i class="fa-solid fa-3"></i><div><strong>Model inference</strong><div class="text-muted-soft small">The trained ML model computes the water requirement.</div></div></div>
+              <div class="benefit-item"><i class="fa-solid fa-4"></i><div><strong>Recommendation</strong><div class="text-muted-soft small">Water quantity, confidence and best irrigation time are returned.</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FEATURES ============================ -->
+  <section class="section pt-0" id="features">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="eyebrow eyebrow-blue">Key Features</span>
+        <h2 class="section-title">Everything the system offers</h2>
+        <p class="section-sub">A complete decision-support platform for farmers, researchers and administrators.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="card-agri"><div class="card-body">
+            <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+            <h5>AI Prediction Engine</h5>
+            <p class="text-muted-soft mb-0">A trained machine learning model estimates water requirement from six environmental inputs.</p>
+          </div></div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="card-agri"><div class="card-body">
+            <div class="feature-icon blue"><i class="fa-solid fa-chart-pie"></i></div>
+            <h5>Analytics Dashboard</h5>
+            <p class="text-muted-soft mb-0">Chart.js visualisations for water usage, crop-wise predictions, weekly irrigation and accuracy.</p>
+          </div></div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="card-agri"><div class="card-body">
+            <div class="feature-icon soft"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <h5>Prediction History</h5>
+            <p class="text-muted-soft mb-0">Every recommendation is stored and can be searched, reviewed and downloaded as a report.</p>
+          </div></div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="card-agri"><div class="card-body">
+            <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h5>Admin Panel</h5>
+            <p class="text-muted-soft mb-0">Monitor users, dataset status and model status from a dedicated administrator dashboard.</p>
+          </div></div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="card-agri"><div class="card-body">
+            <div class="feature-icon blue"><i class="fa-solid fa-mobile-screen"></i></div>
+            <h5>Fully Responsive</h5>
+            <p class="text-muted-soft mb-0">Bootstrap 5 grid keeps every page usable on mobile phones in the field.</p>
+          </div></div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="card-agri"><div class="card-body">
+            <div class="feature-icon soft"><i class="fa-solid fa-plug"></i></div>
+            <h5>API Ready</h5>
+            <p class="text-muted-soft mb-0">All forms are pre-wired with fetch() calls to configurable Flask REST endpoints.</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ BENEFITS ============================ -->
+  <section class="section pt-0" id="benefits">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5 reveal">
+          <span class="eyebrow">Benefits</span>
+          <h2 class="section-title">Why smart irrigation matters</h2>
+          <p class="text-muted-soft">
+            Agriculture consumes the largest share of fresh water. Data-driven irrigation reduces waste
+            while improving crop health and farm profitability.
+          </p>
+          <a href="register.html" class="btn btn-agri mt-2"><i class="fa-solid fa-user-plus me-2"></i>Create an Account</a>
+        </div>
+        <div class="col-lg-7 reveal">
+          <div class="row g-4">
+            <div class="col-sm-6"><div class="card-agri"><div class="card-body">
+              <div class="feature-icon soft"><i class="fa-solid fa-droplet-slash"></i></div>
+              <h6>Reduced Water Waste</h6><p class="text-muted-soft small mb-0">Irrigate only when the soil genuinely needs it.</p>
+            </div></div></div>
+            <div class="col-sm-6"><div class="card-agri"><div class="card-body">
+              <div class="feature-icon soft"><i class="fa-solid fa-wheat-awn"></i></div>
+              <h6>Higher Crop Yield</h6><p class="text-muted-soft small mb-0">Optimal moisture keeps root systems healthy.</p>
+            </div></div></div>
+            <div class="col-sm-6"><div class="card-agri"><div class="card-body">
+              <div class="feature-icon soft"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+              <h6>Lower Operating Cost</h6><p class="text-muted-soft small mb-0">Less pumping means lower electricity bills.</p>
+            </div></div></div>
+            <div class="col-sm-6"><div class="card-agri"><div class="card-body">
+              <div class="feature-icon soft"><i class="fa-solid fa-leaf"></i></div>
+              <h6>Sustainable Farming</h6><p class="text-muted-soft small mb-0">Conserves groundwater and prevents soil erosion.</p>
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== CALL TO ACTION ======================== -->
+  <section class="pb-5">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <h2 class="mb-2">Ready to get your first irrigation recommendation?</h2>
+            <p>Enter your field parameters and let the model calculate the exact water requirement.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="prediction.html" class="btn btn-light btn-lg fw-semibold text-success">
+              <i class="fa-solid fa-arrow-right me-2"></i>Start Prediction
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="footer-agri">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand-agri text-white mb-3" href="index.html">
+            <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+            <span class="text-white">SmartIrrigate AI</span>
+          </a>
+          <p class="small">
+            An AI-based smart irrigation recommendation system developed as a final year
+            engineering project. Frontend built with HTML5, CSS3, Bootstrap 5 and vanilla JavaScript.
+          </p>
+          <div class="footer-social mt-3">
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Pages</h6>
+          <div class="d-flex flex-column">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="prediction.html">Prediction</a>
+            <a href="history.html">History</a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Account</h6>
+          <div class="d-flex flex-column">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="admin.html">Admin Panel</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <h6>Get in touch</h6>
+          <p class="small mb-1"><i class="fa-solid fa-location-dot me-2"></i>Department of Engineering, University Campus</p>
+          <p class="small mb-1"><i class="fa-solid fa-envelope me-2"></i>support@smartirrigate.ai</p>
+          <p class="small mb-0"><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</p>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; <span data-year></span> SmartIrrigate AI. Final Year Engineering Project.</span>
+        <span>Frontend: HTML5 &middot; Bootstrap 5 &middot; Chart.js &middot; Flask-ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
